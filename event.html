@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070914">
+
+  <title>Event Gallery | Along Events</title>
+  <meta name="description" content="Relive the moments with Along Events.">
+
+  <link rel="icon" href="assets/along-logo.webp">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="event.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="./" class="brand">
+      <img src="assets/along-logo.webp" alt="Along Events">
+    </a>
+    <a href="./" class="back-link">← All Events</a>
+  </header>
+
+  <main class="event-page">
+    <section class="event-hero">
+      <p class="eyebrow">ALONG EVENTS / GALLERY</p>
+      <h1 id="event-title">Loading event...</h1>
+      <p id="event-date"></p>
+      <p id="event-location"></p>
+      <p id="event-description"></p>
+    </section>
+
+    <section class="gallery-section">
+      <div class="gallery-heading">
+        <div>
+          <p class="eyebrow">THE MEMORIES</p>
+          <h2>Event Gallery</h2>
+        </div>
+      </div>
+
+      <div class="gallery-tabs">
+        <button class="gallery-tab active" data-tab="photos">Photos</button>
+        <button class="gallery-tab" data-tab="videos">Videos</button>
+      </div>
+
+      <div id="photos-content" class="gallery-content">
+        <div class="gallery-empty">
+          <h3>Photos coming soon</h3>
+          <p>Memories from this event will appear here.</p>
+        </div>
+      </div>
+
+      <div id="videos-content" class="gallery-content" hidden>
+        <div class="gallery-empty">
+          <h3>Videos coming soon</h3>
+          <p>Event videos will appear here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with love by Along Events 💙</p>
+  </footer>
+
+  <script src="events.js"></script>
+  <script src="event.js"></script>
+</body>
+</html>
