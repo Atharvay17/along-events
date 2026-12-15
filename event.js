@@ -70,10 +70,7 @@ if (!event) {
 
   if (!event.driveFolderId) {
     showError("This event does not have a Google Drive folder connected.");
-  } else if (
-    !DRIVE_API_KEY ||
-    DRIVE_API_KEY === "AIzaSyBpsZ1zRpJ__tzrJkWbRCKVQZiv-7O6wQQ"
-  ) {
+  } else if (!DRIVE_API_KEY || DRIVE_API_KEY === "PASTE_YOUR_API_KEY_HERE") {
     showError("Google Drive API key has not been added yet.");
   } else {
     loadDriveGallery(event.driveFolderId);
