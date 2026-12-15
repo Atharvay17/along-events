@@ -40,7 +40,7 @@ const event = Array.isArray(EVENTS)
 
 const title = document.getElementById("event-title");
 const date = document.getElementById("event-date");
-const location = document.getElementById("event-location");
+const eventLocation = document.getElementById("event-location");
 const description = document.getElementById("event-description");
 
 const photosContent = document.getElementById("photos-content");
@@ -53,7 +53,7 @@ const videosContent = document.getElementById("videos-content");
 if (!event) {
   title.textContent = "Event not found";
   date.textContent = "";
-  location.textContent = "";
+  eventLocation.textContent = "";
   description.textContent =
     "Please check the event link and try again.";
 
@@ -65,7 +65,7 @@ if (!event) {
 
   title.textContent = event.title;
   date.textContent = event.date || "";
-  location.textContent = event.location || "";
+  eventLocation.textContent = event.location || "";
   description.textContent = event.description || "";
 
   if (!event.driveFolderId) {
