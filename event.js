@@ -6,7 +6,7 @@
 (() => {
   "use strict";
 
-  const DRIVE_API_KEY = "PASTE_YOUR_API_KEY_HERE";
+  const DRIVE_API_KEY = "AIzaSyBpsZ1zRpJ__tzrJkWbRCKVQZiv-7O6wQQ";
   const DRIVE_API_URL =
     "https://www.googleapis.com/drive/v3/files";
 
@@ -552,10 +552,10 @@
 
   if (!event.driveFolderId) {
     showError("No Google Drive folder is connected.");
-  } else if (
+} else if (
     !DRIVE_API_KEY ||
-    DRIVE_API_KEY === "AIzaSyBpsZ1zRpJ__tzrJkWbRCKVQZiv-7O6wQQ"
-  ) {
+    DRIVE_API_KEY === "PASTE_YOUR_API_KEY_HERE"
+) {
     showError("Google Drive API key has not been added yet.");
   } else {
     loadDriveGallery(event.driveFolderId);
