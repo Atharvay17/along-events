@@ -576,6 +576,14 @@ if (videoPlayer) {
   document.title = event.title + " | Along Events";
 
   title.textContent = event.title;
+  // Set individual event cover image
+
+const eventHero = document.getElementById("event-hero");
+
+if (eventHero && event.coverImage) {
+  eventHero.style.backgroundImage =
+    `url("${event.coverImage}")`;
+}
   date.textContent = event.date || "";
   eventLocation.textContent = event.location || "";
   description.textContent = event.description || "";
