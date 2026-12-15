@@ -637,3 +637,100 @@ footer {
   }
 }
 
+
+
+/* CINEMATIC EVENT COVER */
+
+.event-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 480px;
+  padding: 60px 40px;
+  background-color: #070914;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  margin-bottom: 40px;
+  box-sizing: border-box;
+}
+
+.event-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(7, 9, 20, 0.98) 0%,
+    rgba(7, 9, 20, 0.65) 35%,
+    rgba(7, 9, 20, 0.10) 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.event-hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: left;
+}
+
+.event-hero .eyebrow {
+  color: #3BFAFE;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+.event-hero h1 {
+  font-size: clamp(42px, 7vw, 100px);
+  line-height: 1;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 20px;
+}
+
+#event-date,
+#event-location {
+  color: #ffffff;
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+#event-description {
+  color: #d0d0d0;
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 650px;
+  margin-top: 16px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+  .event-hero {
+    min-height: 380px;
+    padding: 30px 22px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+  }
+
+  .event-hero h1 {
+    font-size: clamp(32px, 8vw, 42px);
+    overflow-wrap: anywhere;
+  }
+
+  .event-hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  #event-description {
+    font-size: 13px;
+  }
+}
+
