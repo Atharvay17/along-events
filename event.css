@@ -1,88 +1,132 @@
 
-.event-page {
-  width: min(1100px, 90%);
-  margin: 0 auto;
-  padding: 60px 0 100px;
+/* =================================
+   ALONG EVENTS - DRIVE GALLERY
+================================= */
+
+.drive-photo-grid,
+.drive-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
 }
 
-.event-hero {
-  padding: 70px 0 55px;
-  border-bottom: 1px solid rgba(59, 250, 254, 0.2);
+.drive-photo-card,
+.drive-video-card {
+  overflow: hidden;
+  background: rgba(25, 12, 221, 0.10);
+  border: 1px solid rgba(59, 250, 254, 0.2);
+  border-radius: 14px;
 }
 
-.event-hero h1 {
-  font-size: clamp(2.5rem, 7vw, 5rem);
-  line-height: 1.05;
-  margin: 16px 0;
-  color: #ffffff;
+.photo-preview {
+  display: block;
+  width: 100%;
+  height: 220px;
+  padding: 0;
+  border: none;
+  background: #070914;
+  cursor: pointer;
 }
 
-.eyebrow {
+.photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.photo-preview:hover img {
+  transform: scale(1.04);
+}
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.drive-file-info {
+  padding: 15px;
+}
+
+.drive-file-info p {
+  color: white;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  margin-bottom: 12px;
+}
+
+.drive-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.drive-file-actions a {
   color: #3BFAFE;
   font-size: 0.75rem;
-  letter-spacing: 0.2em;
   font-weight: 700;
-}
-
-#event-date,
-#event-location,
-#event-description {
-  color: rgba(255,255,255,0.7);
-  margin-top: 10px;
-}
-
-.gallery-section {
-  padding-top: 55px;
-}
-
-.gallery-heading h2 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  margin-top: 10px;
-}
-
-.gallery-tabs {
-  display: flex;
-  gap: 12px;
-  margin: 30px 0;
-}
-
-.gallery-tab {
-  padding: 12px 25px;
-  border: 1px solid rgba(59,250,254,0.35);
-  border-radius: 30px;
-  background: transparent;
-  color: white;
-  cursor: pointer;
-  font: inherit;
-}
-
-.gallery-tab.active {
-  background: #190CDD;
-  border-color: #190CDD;
-}
-
-.gallery-empty {
-  padding: 65px 20px;
-  text-align: center;
-  border: 1px dashed rgba(59,250,254,0.3);
-  border-radius: 16px;
-  background: rgba(25,12,221,0.08);
-}
-
-.gallery-empty h3 {
-  margin-bottom: 10px;
-  color: white;
-}
-
-.gallery-empty p {
-  color: rgba(255,255,255,0.6);
-}
-
-.back-link {
-  color: #3BFAFE;
   text-decoration: none;
 }
 
-.site-footer {
+.drive-file-actions a:hover {
+  color: white;
+}
+
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 30px;
+}
+
+.photo-lightbox img {
+  max-width: 95%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.photo-lightbox p {
+  color: white;
+  margin-top: 15px;
   text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 35px;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .drive-photo-grid,
+  .drive-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .photo-preview {
+    height: 150px;
+  }
+
+  .drive-file-info {
+    padding: 10px;
+  }
 }
