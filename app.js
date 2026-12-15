@@ -13,7 +13,7 @@ function renderEvents() {
     const image = event.coverImage
       ? `<img src="${safeText(event.coverImage)}" alt="${safeText(event.title)}" loading="lazy">`
       : `<div class="placeholder">Along</div>`;
-    const url = (event.albumUrl || "").startsWith("https://") ? event.albumUrl : "https://photos.google.com/";
+    const url = `event.html?id=${encodeURIComponent(event.id)}`;
     return `<article class="event-card">
       <div class="event-image">${image}<span class="event-tag">${safeText(event.category || "EVENT")}</span></div>
       <div class="event-info">
