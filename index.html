@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Along Events — every moment, every memory.">
+  <title>Along Events — Every moment, every memory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Along Events home"><img src="assets/along-logo.webp" alt="Along logo"><span class="brand-label">EVENTS</span></a>
+    <a class="community-link" href="https://along.community/" target="_blank" rel="noreferrer">ALONG COMMUNITY ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> THE PLACE FOR YOUR EVENT MEMORIES</div>
+      <h1>Every moment.<br><em>Stay Along.</em></h1>
+      <p>One place for every moment worth keeping.</p>
+      <a class="hero-cta" href="#events">EXPLORE EVENT GALLERIES <span>↓</span></a>
+      <div class="hero-note">MADE TO BRING PEOPLE ALONG.</div>
+    </section>
+
+    <section class="events-section" id="events">
+      <div class="section-head">
+        <div><div class="eyebrow">THE COLLECTION</div><h2>Event galleries<span>.</span></h2></div>
+        <div class="section-side">PHOTOS · VIDEOS · MEMORIES</div>
+      </div>
+      <div id="event-grid" class="event-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="how">
+      <div class="how-copy"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Good times<br>deserve <em>good memories.</em></h2></div>
+      <div class="steps">
+        <div><b>01</b><span><strong>Open the link</strong><small>Scan the event QR or tap the shared link.</small></span></div>
+        <div><b>02</b><span><strong>Relive the moments</strong><small>Browse the event's photo and video collection.</small></span></div>
+        <div><b>03</b><span><strong>Keep your favourites</strong><small>Open the shared album and save the originals.</small></span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><img src="assets/along-logo.webp" alt="Along logo"><span class="brand-label">EVENTS</span></a><span>EVERY MOMENT. EVERY MEMORY.</span><span>© <span id="year"></span> ALONG</span></footer>
+  <script src="events.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
