@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Along - Video Player Test</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #070914;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  color: #3BFAFE;
+  font-size: 32px;
+}
+
+video {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  max-height: 70vh;
+  margin: 25px auto;
+  background: black;
+  border-radius: 16px;
+  object-fit: contain;
+}
+
+input {
+  width: 100%;
+  max-width: 450px;
+  padding: 15px;
+  border: 1px solid #3BFAFE;
+  border-radius: 10px;
+  background: #111426;
+  color: white;
+}
+
+button {
+  margin: 15px;
+  padding: 15px 30px;
+  background: #190CDD;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#status {
+  color: #3BFAFE;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ALONG</h1>
+<p>Custom Video Player Test</p>
+
+<input
+  id="driveLink"
+  placeholder="Paste Google Drive video link"
+>
+
+<br>
+
+<button onclick="loadVideo()">
+  LOAD VIDEO
+</button>
+
+<video
+  id="player"
+  controls
+  playsinline
+  preload="metadata">
+</video>
+
+<p id="status">Waiting for video link...</p>
+
+<script>
+
+function loadVideo() {
+
+  const link = document.getElementById("driveLink").value.trim();
+  const player = document.getElementById("player");
+  const status = document.getElementById("status");
+
+  const match = link.match(/\/file\/d\/([^/]+)/);
+
+  if (!match) {
+    status.textContent = "Please enter a valid Google Drive file link.";
+    return;
+  }
+
+  const fileId = match[1];
+
+  player.src =
+    "https://drive.google.com/uc?export=download&id=" +
+    encodeURIComponent(fileId);
+
+  status.textContent = "Loading video...";
+
+  player.onloadedmetadata = () => {
+    status.textContent = "Video loaded successfully!";
+  };
+
+  player.onplaying = () => {
+    status.textContent = "Video playing successfully!";
+  };
+
+  player.onerror = () => {
+    status.textContent =
+      "Direct video streaming is unavailable for this file.";
+  };
+
+  player.load();
+}
+
+</script>
+
+</body>
+</html>
