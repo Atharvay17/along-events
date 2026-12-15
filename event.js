@@ -439,13 +439,18 @@
 
         ${type === "video" ? `
 
-          <iframe
-            src="${safeText(previewUrl(file))}"
-            title="${safeText(file.name)}"
-            allow="autoplay; fullscreen"
-            allowfullscreen>
-          </iframe>
-
+          <video
+  class="along-video-player"
+  src="${safeText(
+    DRIVE_API_URL + "/" +
+    encodeURIComponent(file.id) +
+    "?alt=media&key=" +
+    encodeURIComponent(DRIVE_API_KEY)
+  )}"
+  controls
+  playsinline
+  preload="metadata">
+</video>
         ` : `
 
           <img
@@ -480,6 +485,31 @@
     `;
 
     document.body.appendChild(overlay);
+    const videoPlayer = overlay.querySelector(
+  ".along-video-player"
+);
+
+if (videoPlayer) {
+  let fallbackUsed = false;
+
+  const useFallback = () => {
+    if (fallbackUsed) return;
+    fallbackUsed = true;
+
+    const iframe = document.createElement("iframe");
+
+    iframe.src = previewUrl(file);
+    iframe.title = file.name;
+    iframe.allow = "autoplay; fullscreen";
+    iframe.allowFullscreen = true;
+
+    videoPlayer.replaceWith(iframe);
+  };
+
+  videoPlayer.addEventListener("error", useFallback);
+
+  if (videoPlayer.error) useFallback();
+}
     document.body.style.overflow = "hidden";
 
     function closePreview() {
