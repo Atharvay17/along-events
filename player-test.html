@@ -107,9 +107,13 @@ function loadVideo() {
 
   const fileId = match[1];
 
-  player.src =
-    "https://drive.google.com/uc?export=download&id=" +
-    encodeURIComponent(fileId);
+  const API_KEY = "AIzaSyBpsZ1zRpJ__tzrJkWbRCKVQZiv-7O6wQQ";
+
+player.src =
+  "https://www.googleapis.com/drive/v3/files/" +
+  encodeURIComponent(fileId) +
+  "?alt=media&key=" +
+  encodeURIComponent(API_KEY);
 
   status.textContent = "Loading video...";
 
