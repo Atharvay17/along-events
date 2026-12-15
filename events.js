@@ -1,37 +1,36 @@
-/*
-  EDIT THIS FILE TO ADD YOUR EVENTS.
-  For the zero-cost starter version, each event links to a Google Photos shared album.
-  Replace the sample albumUrl with your own public sharing link.
-*/
+
 const EVENTS = [
   {
-    title: "Along Community Meetup",
-    date: "ADD EVENT DATE",
-    location: "ADD LOCATION",
-    category: "COMMUNITY",
-    description: "A collection of moments from our community gathering.",
+    id: "halloween",
+    title: "Halloween",
+    date: "DATE TO BE ADDED",
+    location: "LOCATION TO BE ADDED",
+    category: "PAST EVENT",
+    description: "A spooky celebration filled with fun, costumes and unforgettable memories.",
     coverImage: "",
-    albumUrl: "https://photos.google.com/",
-    status: "SAMPLE"
+    albumUrl: "",
+    status: "PAST"
   },
   {
-    title: "A Day to Remember",
-    date: "ADD EVENT DATE",
-    location: "ADD LOCATION",
-    category: "CELEBRATION",
-    description: "The smiles, the people, and everything in between.",
+    id: "turf-event",
+    title: "Turf Event",
+    date: "DATE TO BE ADDED",
+    location: "LOCATION TO BE ADDED",
+    category: "SPORTS",
+    description: "Good games, friendly competition and great memories together.",
     coverImage: "",
-    albumUrl: "https://photos.google.com/",
-    status: "SAMPLE"
+    albumUrl: "",
+    status: "PAST"
   },
   {
-    title: "The Next Chapter",
+    id: "december-jamming",
+    title: "December Jamming",
     date: "COMING SOON",
-    location: "ALONG COMMUNITY",
-    category: "UPCOMING",
-    description: "The next set of memories starts here.",
+    location: "LOCATION TO BE ANNOUNCED",
+    category: "UPCOMING EVENT",
+    description: "Good music, great people and a December worth remembering.",
     coverImage: "",
-    albumUrl: "https://photos.google.com/",
-    status: "COMING SOON"
+    albumUrl: "",
+    status: "UPCOMING"
   }
 ];
